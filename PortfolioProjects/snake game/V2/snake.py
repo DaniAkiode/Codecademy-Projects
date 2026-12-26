@@ -29,12 +29,12 @@ FPS = 60
 
 HIGH_SCORE_FILE = Path(__file__).with_name("snake_highscore.txt")
 
-BACKGROUND = (20, 20, 20)
+BACKGROUND = (128, 128, 128)
 BAR_COLOUR = (35, 35, 35)
 HEAD_COLOUR = (150, 240, 170)
-BODY_COLOUR = (80, 200, 120)
+BODY_COLOUR = (255, 255, 0)
 FOOD_COLOUR = (220, 70, 70)
-TEXT_COLOUR = (240, 240, 240)
+TEXT_COLOUR = (255, 165, 0) 
 
 UP, DOWN, LEFT, RIGHT = (0, -1), (0, 1), (-1, 0), (1, 0)
 DIRECTIONS = (UP, DOWN, LEFT, RIGHT)
@@ -194,7 +194,7 @@ def draw(screen, big, small, game, high_score, ai_on, paused):
     screen.blit(right, right.get_rect(midright=(WIDTH - 10, BAR // 2)))
 
     if game.state == "lost":
-        draw_message(screen, big, small, "Game over", "Press R to play again")
+        draw_message(screen, big, small, "Game Over! Womp Womp", "Press R to play again")
     elif game.state == "won":
         draw_message(screen, big, small, "You win!", "Press R to play again")
     elif paused:
